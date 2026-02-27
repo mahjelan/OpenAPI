@@ -1,0 +1,77 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>OpenAPI — Integration Hub</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="/styles.css" />
+</head>
+<body>
+  <div class="app">
+    <header class="header">
+      <div class="header-inner">
+        <h1 class="logo">
+          <span class="logo-icon" aria-hidden="true">◇</span>
+          OpenAPI
+        </h1>
+        <p class="tagline">Connect & exchange data between apps</p>
+        <div class="status" id="status">
+          <span class="status-dot"></span>
+          <span class="status-text">Checking…</span>
+        </div>
+      </div>
+    </header>
+
+    <main class="main">
+      <section class="section connectors-section" aria-labelledby="connectors-heading">
+        <h2 id="connectors-heading" class="section-title">Connectors</h2>
+        <div class="connectors-grid" id="connectors"></div>
+      </section>
+
+      <section class="section flows-section" aria-labelledby="flows-heading">
+        <h2 id="flows-heading" class="section-title">Flows</h2>
+        <p class="section-desc">Run a flow to execute its steps and exchange data between APIs.</p>
+        <div class="flows-list" id="flows"></div>
+      </section>
+
+      <section class="section run-section" id="run-section" aria-labelledby="run-heading" hidden>
+        <h2 id="run-heading" class="section-title">Run flow</h2>
+        <div class="run-card">
+          <div class="run-meta">
+            <span class="run-flow-name" id="run-flow-name"></span>
+            <button type="button" class="btn btn-ghost close-run" id="close-run" aria-label="Close">×</button>
+          </div>
+          <label class="label" for="flow-input">Input (JSON)</label>
+          <textarea id="flow-input" class="input input-code" rows="6" placeholder='{"key": "value"}'></textarea>
+          <div class="run-actions">
+            <button type="button" class="btn btn-primary" id="run-flow-btn">
+              <span class="btn-text">Run flow</span>
+              <span class="btn-loading" aria-hidden="true" hidden>Running…</span>
+            </button>
+          </div>
+        </div>
+      </section>
+
+      <section class="section result-section" id="result-section" aria-labelledby="result-heading" hidden>
+        <h2 id="result-heading" class="section-title">Result</h2>
+        <div class="result-card" id="result-card">
+          <div class="result-summary" id="result-summary"></div>
+          <div class="result-steps" id="result-steps"></div>
+          <div class="result-output-wrap" id="result-output-wrap" hidden>
+            <h3 class="result-output-title">Output</h3>
+            <pre class="result-output" id="result-output"></pre>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <footer class="footer">
+      <p>OpenAPI — Integration platform. Configure in <code>integrations.json</code>.</p>
+    </footer>
+  </div>
+  <script src="/app.js"></script>
+</body>
+</html>

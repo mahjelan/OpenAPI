@@ -1,0 +1,97 @@
+{
+  "connectors": [
+    {
+      "id": "jsonplaceholder",
+      "name": "JSONPlaceholder (Demo API)",
+      "baseUrl": "https://jsonplaceholder.typicode.com",
+      "auth": { "type": "none" }
+    },
+    {
+      "id": "my-backend",
+      "name": "My Backend App",
+      "baseUrl": "https://api.myapp.com",
+      "auth": {
+        "type": "bearer",
+        "credentialsEnv": "MY_BACKEND_API_KEY"
+      }
+    },
+    {
+      "id": "slack",
+      "name": "Slack",
+      "baseUrl": "https://slack.com/api",
+      "auth": {
+        "type": "bearer",
+        "credentialsEnv": "SLACK_BOT_TOKEN"
+      }
+    }
+  ],
+  "flows": [
+    {
+      "id": "demo-fetch-posts",
+      "name": "Fetch posts from JSONPlaceholder",
+      "description": "Example: GET posts and return first one",
+      "steps": [
+        {
+          "connectorId": "jsonplaceholder",
+          "endpoint": {
+            "method": "GET",
+            "path": "/posts/1"
+          },
+          "outputKey": "post"
+        }
+      ]
+    },
+    {
+      "id": "demo-create-then-notify",
+      "name": "Create resource then notify (example)",
+      "description": "Step 1: POST to one API. Step 2: Use response in next API (e.g. Slack).",
+      "steps": [
+        {
+          "connectorId": "jsonplaceholder",
+          "endpoint": {
+            "method": "POST",
+            "path": "/posts",
+            "bodyKey": "body"
+          },
+          "mapping": [
+            { "sourcePath": "title", "targetKey": "body.title" },
+            { "sourcePath": "body", "targetKey": "body.body" },
+            { "sourcePath": "userId", "targetKey": "body.userId" }
+          ],
+          "outputKey": "created"
+        },
+        {
+          "connectorId": "slack",
+          "endpoint": {
+            "method": "POST",
+            "path": "/chat.postMessage",
+            "bodyKey": "payload"
+          },
+          "mapping": [
+            { "sourcePath": "channel", "targetKey": "payload.channel" },
+            { "sourcePath": "created.id", "targetKey": "payload.text", "transform": "string" }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "webhook-receiver",
+      "name": "Webhook: receive data and sync to backend",
+      "webhookTrigger": true,
+      "steps": [
+        {
+          "connectorId": "my-backend",
+          "endpoint": {
+            "method": "POST",
+            "path": "/v1/events",
+            "bodyKey": "payload"
+          },
+          "mapping": [
+            { "sourcePath": "event", "targetKey": "payload.event" },
+            { "sourcePath": "data", "targetKey": "payload.data" }
+          ]
+        }
+      ]
+    }
+  ]
+}
